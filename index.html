@@ -1,24 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pick What You Need 💛</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <title>Mood Menu</title>
+
+  <!-- ===== Stylesheets ===== -->
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
 </head>
 <body>
-  <h1>Pick What You Need Today 💬</h1>
-  <div class="button-container">
-    <button onclick="showMessage('sad')">Feeling Down</button>
-    <button onclick="showMessage('motivation')">Need Motivation</button>
-    <button onclick="showMessage('missing')">Missing Me</button>
-    <button onclick="showMessage('loved')">Need a Reminder</button>
-    <button onclick="showMessage('smile')">Want to Smile</button>
-    <button onclick="showMessage('anxious')">Feeling Anxious</button>
-    <button onclick="showMessage('stressed')">Feeling Stressed</button>
-    <button onclick="showMessage('insecure')">Feeling Insecure</button>
+
+  <!-- =========================
+       Mood Selection Menu
+       ========================= -->
+  <div class="mood-container">
+    <h1>Welcome Beautiful</h1>
+    <p>Pick How You Are Feeling Or What You Need</p>
+
+    <div id="mood-container" class="button-grid">
+      <!-- Mood category buttons -->
+      <button class="my-button">Feeling Down</button>
+      <button class="my-button">Need Motivation</button>
+      <button class="my-button">Anxious Or Overthinking</button>
+      <button class="my-button">Missing Me</button>
+      <button class="my-button">Stressed Or Burnt Out</button>
+      <button class="my-button">Reminder You Are Loved</button>
+      <button class="my-button">Feeling Insecure</button>
+      <button class="my-button">Want To Smile</button>
+    </div>
   </div>
-  <div id="message"></div>
+
+  <!-- =========================
+       Heart Flip Card
+       ========================= -->
+  <div id="heart-container" class="hidden">
+    <div class="heart-flip-wrapper">
+      <div class="heart-flipper">
+
+        <!-- Front side: blank heart -->
+        <div class="heart-front">
+          <div class="quote-overlay" id="quote-front-text">
+            <div class="quote-center">
+              <div class="quote-wrapper">Placeholder Quote</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <path d="M100,30 C100,0 0,0 0,60 C0,120 100,180 100,180 C100,180 200,120 200,60 C200,0 100,0 100,30 Z" fill="red"/>
+          </svg>
+        </div>
+
+        <!-- Back side: heart with quote -->
+        <div class="heart-back">
+          <div class="quote-overlay" id="quote-text">
+            <div class="quote-center">
+              <div class="quote-wrapper">Placeholder Quote</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <path d="M100,30 C100,0 0,0 0,60 C0,120 100,180 100,180 C100,180 200,120 200,60 C200,0 100,0 100,30 Z" fill="red"/>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       Quote Action Buttons
+       ========================= -->
+  <div id="quote-actions" class="hidden">
+    <button id="back-button">Back to Mood Menu</button>
+    <button id="another-button">Another Quote</button>
+  </div>
+
+  <!-- =========================
+       JavaScript
+       ========================= -->
   <script src="script.js"></script>
+
 </body>
 </html>

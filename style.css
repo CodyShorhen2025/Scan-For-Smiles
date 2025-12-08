@@ -1,37 +1,263 @@
-body {
-  font-family: sans-serif;
-  text-align: center;
-  padding: 2em;
-  background-color: #fef6f0;
-}
-
+/* =========================
+   Typography
+   ========================= */
 h1 {
-  margin-bottom: 1em;
-  color: #333;
+  font-family: 'bubblegum sans', cursive;
+  text-align: center;
+  font-size: 6em;
+  color: blueviolet;
+  text-shadow: 2px 2px 5px #ffb6c1;
 }
 
-.button-container {
+p {
+  font-style: italic;
+  font-size: 3em;
+  text-align: center;
+}
+
+html {
+  height: 100%;
+}
+
+/* =========================
+   Layout
+   ========================= */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  gap: 1em;
+  align-items: center;
+  background-image: url('images/BanffMT2.JPG');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-button {
-  padding: 1em;
-  font-size: 1em;
+.main-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  grid-template-rows: repeat(4);
+  gap: 50px;
+  justify-items: center;
+  margin-top: 4px;
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.my-button {
+  background-color: blueviolet;
+  font-family: 'bubblegum sans', cursive;
+  color: white;
   border-radius: 8px;
-  border: none;
-  background-color: #ffd6d6;
-  cursor: pointer;
-  width: 180px;
+  font-size: 2em;
+  width: 45vw;
+  height: 15vh;
+  opacity: 0.7;
 }
 
-#message {
-  margin-top: 2em;
-  font-size: 1.2em;
-  color: #444;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+/* =========================
+   Images
+   ========================= */
+.photo {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.photo:hover {
+  opacity: 1;
+}
+
+/* =========================
+   Heart Transition
+   ========================= */
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.5);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#heart-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  padding: 0;
+  margin: 0;
+}
+
+#heart {
+  width: 90vw;
+  height: auto;
+  aspect-ratio: 200 / 180;
+  transform: scale(0.2) rotateY(0deg);
+  transform-origin: center center;
+  transform-box: fill-box;
+  transition: transform 3s ease, opacity 1s ease;
+  opacity: 0;
+}
+
+.heart-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   Quote Actions
+   ========================= */
+#quote-actions {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 12;
+}
+
+#quote-actions button {
+  font-family: 'bubblegum sans', cursive;
+  font-size: clamp(2rem, 3vw, 4rem);
+  padding: 0.6em 1.2em;
+  border-radius: 0.5em;
+  background-color: blueviolet;
+  color: white;
+  border: none;
+  cursor: pointer;
+  width: clamp(20rem, 40vw, 30rem);
+  height: clamp(5rem, 8vh, 10rem);
+  text-align: center;
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: rotateY(90deg);
+  transition: transform 1s ease, opacity 1s ease;
+}
+
+#quote-actions button:hover {
+  transform: scale(1.05);
+}
+
+#quote-display {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* =========================
+   Heart Flip
+   ========================= */
+.heart-flip-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  top: -20vh;
+}
+
+.heart-flipper {
+  width: 90vw;
+  height: auto;
+  transform-style: preserve-3d;
+  transition: transform 3s ease, scale 1.5s ease;
+  position: relative;
+  transform: scale(0.01) rotateY(0deg);
+}
+
+.heart-front,
+.heart-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.heart-front svg,
+.heart-back svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 200 / 180;
+}
+
+.heart-back {
+  transform: rotateY(180deg);
+}
+
+/* =========================
+   Quote Overlay
+   ========================= */
+.quote-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10% 8%;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.quote-wrapper {
+  font-family: 'Bubblegum Sans', cursive;
+  color: white;
+  text-align: center;
+  font-size: clamp(4rem, 8vw, 6rem);
+  line-height: 1.4;
+  max-width: 80%;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  margin: 0 auto;
+}
+
+.quote-center {
+  position: absolute;
+  top: 175%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  padding: 0 8%;
+  display: flex;
+  justify-content: center;
 }
